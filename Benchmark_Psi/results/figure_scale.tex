@@ -1,0 +1,11 @@
+% Copy fig_scale.pdf into RQ-SSE/Images/.
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\columnwidth]{../Images/fig_scale.pdf}
+	\caption{Cost against the size of the database, $|\calW| = 2^{12}$, buffer
+	$B = |\calW|$, both axes logarithmic; every time is client and server together. Left, a
+	query over the whole keyword space: ${\sf MoRSE}$ and ${\sf (RS)}^2$ grow with the number
+	of matching documents, while $\Psi$ grows only with the number of epochs, that is with the
+	updates divided by the buffer. Right, the cumulative cost of building the index.}
+	\label{fig:psi-scale}
+\end{figure}

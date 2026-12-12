@@ -1,0 +1,16 @@
+*
+
+!*.cpp
+!*.h
+!*.sh
+!*.py
+!*.md
+
+!results/
+!results/*.csv
+!results/*.tex
+!results/*.pdf
+!results/*.png
+!results/*.xlsx
+
+!.gitignore

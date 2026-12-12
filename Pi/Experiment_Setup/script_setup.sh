@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# =================== CLEANUP ===================
+echo "Cleaning previous binaries and database directories..."
+rm -f main_setup
+rm -rf Sigma_map1 Server_map2
+
+# =================== COMPILATION ===================
+echo "Compiling source files..."
+g++ -O2 -o main_setup main_setup.cpp \
+    ../../Mitra/Utilities.cpp \
+    ../../Mitra/Setup.cpp \
+    ../../Mitra/Update.cpp \
+    ../../Mitra/Search.cpp \
+    ../src/Setup.cpp ../src/Search.cpp ../src/Utilities.cpp \
+    -lcryptopp -lrocksdb
+
+if [ $? -ne 0 ]; then
+    echo "Compilation failed. Exiting."
+    exit 1
+fi
+
+echo "Recompilation complete."

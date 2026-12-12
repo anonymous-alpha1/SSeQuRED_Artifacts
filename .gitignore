@@ -1,0 +1,19 @@
+# RocksDB stores written by the tests, experiments and benchmarks
+Server_map*/
+Sigma_map*/
+map[0-9]_*/
+
+# Compiled binaries; each folder's script rebuilds them
+main
+main_final
+main_mitra
+main_rs2
+main_search
+main_setup
+main_update
+check
+*.o
+
+# run logs
+*.txt
+.DS_Store

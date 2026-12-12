@@ -1,0 +1,35 @@
+% Psi against MoRSE and (RS)^2. Requires \usepackage{colortbl} for \rowcolor.
+\begin{table}[t]
+	\centering
+	\caption{$\Psi$ against ${\sf MoRSE}$ and ${\sf (RS)}^2$~\cite{RQ-DSSE_Wang22} over the
+	same collection, the same keyword space and the same queries. ${\sf MoRSE}$ is instantiated
+	over the same response-hiding static SSE as $\Psi$, so the comparison is between the range
+	constructions and not their backends. Configuration: $|\calW| = 2^{12}$, $10^4$ updates,
+	buffer $B = |\calW|$. Search figures are for a query spanning the whole keyword space and
+	are medians over $300$ queries; the update time is the mean over the whole build.
+	Comm.~$\uparrow$ and $\downarrow$ are the bytes sent by the
+	client and returned by the server. Three caveats, all in favour of the other schemes:
+	${\sf (RS)}^2$ is response-revealing, so its server assembles the result set and its search
+	is served from its result archive; its update time is the unoptimised ${\sf histUptCnt}$ of
+	\cite{RQ-DSSE_Wang22}~Fig.~4 rather than the $\calO(1)$ variant of its Section~5.3; and
+	${\sf MoRSE}$'s upstream traffic reflects its backend, whose search token is one address per
+	stored entry, not its own design. The downstream traffic and the entry counts are properties
+	of the constructions.}
+	\label{tab:psi-vs-morse-rs2}
+	\resizebox{\columnwidth}{!}{%
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|l|c|c|c|c|c|c|c|}
+		\hline
+		\rowcolor{lightgray!50}
+		\textbf{Scheme} & \textbf{Update} & \textbf{Entries} & \textbf{Index} & \textbf{Client} & \textbf{Comm.} $\uparrow$ & \textbf{Comm.} $\downarrow$ & \textbf{Search} \\
+		\rowcolor{lightgray!50}
+		 & ($\mu$s) & /update & (MB) & (KB) & (B) & (B) & (ms) \\
+		\hline
+		${\sf MoRSE}$~\cite{RQ-DSSE_Wang22}
+		 & $830.27$ & $13.00$ & $59.51$ & $113.6$ & $3,200,000$ & $1,600,000$ & $1,560.040$ \\ \hline
+		${\sf (RS)}^2$~\cite{RQ-DSSE_Wang22}
+		 & $25,006.80$ & $13.00$ & $59.51$ & $180.0$ & $20$ & $1,500,000$ & $9.189$ \\ \hline
+		$\Psi$ (this work)
+		 & $\mathbf{16.35}$ & $\mathbf{1.02}$ & $\mathbf{4.00}$ & $\mathbf{80.0}$ & $1,600$ & $\mathbf{450}$ & $\mathbf{0.426}$ \\ \hline
+	\end{tabular}}
+\end{table}

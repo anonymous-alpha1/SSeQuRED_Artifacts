@@ -1,0 +1,25 @@
+% Pi against VH-RSSE. Requires \usepackage{colortbl} for \rowcolor (already loaded via the
+% package.tex header) and the lightgray colour used elsewhere in the paper.
+\begin{table}[t]
+	\centering
+	\caption{$\Pi$ against ${\sf VH}\mhyphen{\sf RSSE}$~\cite{RQ-DSSE_Liu_24_Volume_Hiding} over the
+	same document collection, driven by the same cryptographic primitives and the same queries.
+	Configuration follows~\cite{RQ-DSSE_Liu_24_Volume_Hiding}: $n = 10^6$ documents,
+	$|\calW| = 2^{16}$ keywords, bitmap length $L = 6264$. Search figures are medians over $200$
+	random range queries.}
+	\label{tab:pi-vs-vhrsse}
+	\resizebox{\columnwidth}{!}{%
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|l|c|c|c|c|c|c|}
+		\hline
+		\rowcolor{lightgray!50}
+		\textbf{Scheme} & \textbf{Index} & \textbf{Storage} & \textbf{Client} & \textbf{Tokens} & \textbf{Comm.} & \textbf{Search} \\
+		\rowcolor{lightgray!50}
+		                & (MB)           & /keyword (B)     & (KB)            & /query          & (B)            & (ms)            \\
+		\hline
+		${\sf VH}\mhyphen{\sf RSSE}$~\cite{RQ-DSSE_Liu_24_Volume_Hiding}
+		                & $50.94$        & $815$            & $263.8$         & $\leq 2$        & $1626$         & $1.323$         \\ \hline
+		$\Pi$ (this work)
+		                & $\mathbf{2.56}$ & $\mathbf{41}$   & $\mathbf{0}$    & $\leq 2$        & $\mathbf{82}$  & $\mathbf{0.046}$ \\ \hline
+	\end{tabular}}
+\end{table}

@@ -1,0 +1,11 @@
+% Search time against range size. Copy fig_search_vs_range.pdf into RQ-SSE/Images/.
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\columnwidth]{./Images/fig_search_vs_range.pdf}
+	\caption{Search time against range size, $n = 10^6$, $|\calW| = 2^{16}$, $L = 6264$, log scale.
+	Both schemes send at most two search tokens, yet
+	${\sf VH}\mhyphen{\sf RSSE}$~\cite{RQ-DSSE_Liu_24_Volume_Hiding} grows linearly in the width of
+	the range because the client reconstructs one $L$-bit bitmap for every sub-range the range
+	covers, while $\Pi$ is constant.}
+	\label{fig:search-vs-range}
+\end{figure}
