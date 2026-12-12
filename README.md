@@ -59,6 +59,9 @@ cd Benchmark && bash script_final.sh
 
 Configuration: n = 10⁶ documents, |𝒲| = 2¹⁶, bitmap length L = 6264, 200 random range queries per
 point. Outputs are written to `Benchmark/results/`.
+The build time this benchmark records for Π is taken right after VH-RSSE's 51 MB build in the same
+process; the standalone figures quoted in Section 6.1 (index build and DB-Conversion) come from
+`Pi/Experiment_Setup`.
 
 **Ψ against MoRSE and (RS)² (Section 6.2, Table 6, Figures 2 and 3).**
 
